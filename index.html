@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Brain Battle Quiz of STS</title>
+
+<style>
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #1e3c72, #2a5298);
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 15px;
+    }
+
+    .quiz-box {
+        width: 100%;
+        max-width: 550px;
+        background: white;
+        border-radius: 20px;
+        padding: 25px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        text-align: center;
+    }
+
+    .logo {
+        width: 120px;
+        height: 120px;
+        object-fit: contain;
+        border-radius: 50%;
+        margin-bottom: 10px;
+    }
+
+    h1 {
+        color: #1e3c72;
+        font-size: 26px;
+        margin: 10px 0;
+    }
+
+    #question-number {
+        color: #666;
+        font-size: 16px;
+        margin: 10px;
+    }
+
+    #question {
+        font-size: 21px;
+        color: #222;
+        margin: 25px 0;
+        font-weight: bold;
+    }
+
+    .answer-btn {
+        display: block;
+        width: 100%;
+        padding: 14px;
+        margin: 12px 0;
+        border: none;
+        border-radius: 10px;
+        background: #e8f0fe;
+        color: #222;
+        font-size: 17px;
+        cursor: pointer;
+        transition: 0.2s;
+    }
+
+    .answer-btn:hover {
+        background: #c9dcff;
+    }
+
+    .correct {
+        background: #4CAF50 !important;
+        color: white !important;
+    }
+
+    .wrong {
+        background: #f44336 !important;
+        color: white !important;
+    }
+
+    #next-btn,
+    #restart-btn {
+        border: none;
+        padding: 14px 25px;
+        border-radius: 10px;
+        font-size: 17px;
+        cursor: pointer;
+        margin-top: 15px;
+        color: white;
+        background: #1e3c72;
+    }
+
+    #next-btn:hover,
+    #restart-btn:hover {
+        background: #142850;
+    }
+
+    #result {
+        display: none;
+    }
+
+    #score {
+        font-size: 25px;
+        font-weight: bold;
+        color: #1e3c72;
+        margin: 20px;
+    }
+
+    .category {
+        display: inline-block;
+        background: #ffd54f;
+        padding: 7px 14px;
+        border-radius: 20px;
+        font-weight: bold;
+        color: #333;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="quiz-box">
+
+    <!-- Logo -->
+    <div>
+        <img src="file:///storage/emulated/0/Android/media/com.openai.chatgpt/file_00000000c6408211999ee28cad5f5bd6.png" class="logo">
+    </div>
+
+    <h1>🧠 Brain Battle Quiz of STS</h1>
+
+    <div id="quiz">
+
+        <div class="category" id="category">
+            Biology
+        </div>
+
+        <div id="question-number">
+            Question 1 of 18
+        </div>
+
+        <div id="question">
+            Question will appear here
+        </div>
+
+        <div id="answers"></div>
+
+        <button id="next-btn" onclick="nextQuestion()" style="display:none;">
+            Next ➡️
+        </button>
+
+    </div>
+
+    <!-- Result -->
+    <div id="result">
+
+        <h2>🎉 Quiz Completed!</h2>
+
+        <div id="score">
+            Your Score: 0 / 18
+        </div>
+
+        <p>🧠 Great job! Keep learning and keep improving!</p>
+
+        <button id="restart-btn" onclick="restartQuiz()">
+            🔄 Play Again
+        </button>
+
+    </div>
+
+</div>
+
+
+<script>
+
+const questions = [
+
+    // =========================
+    // BIOLOGY - 20 QUESTIONS
+    // =========================
+
+    {
+        category: "🧬 Biology",
+        question: "Which organelle controls the activities of a cell?",
+        options: [
+            "Mitochondria",
+            "Nucleus",
+            "Ribosome",
+            "Vacuole"
+        ],
+        correct: 1
+    },
+
+    {
+        category: "🧬 Biology",
+        question: "Which process is responsible for the formation of glucose in plants?",
+        options: [
+            "Respiration",
+            "Digestion",
+            "Photosynthesis",
+            "Transpiration"
+        ],
+        correct: 2
+    },
+
+    {
+        category: "🧬 Biology",
+        question: "Which blood cells help in fighting infections?",
+        options: [
+            "Red blood cells",
+            "White blood cells",
+            "Platelets",
+            "Plasma cells"
+        ],
+        correct: 1
+    },
+
+    {
+        category: "🧬 Biology",
+        question: "Which part of the plant carries water from roots to leaves?",
+        options: [
+            "Phloem",
+            "Xylem",
+            "Stomata",
+            "Epidermis"
+        ],
+        correct: 1
+    },
+
+    {
+        category: "🧬 Biology",
+        question: "Which vitamin is mainly produced in the skin in sunlight?",
+        options: [
+            "Vitamin A",
+            "Vitamin B",
+            "Vitamin C",
+            "Vitamin D"
+        ],
+        correct: 3
+    },
+
+    {
+        category: "🧬 Biology",
+        question: "What is the functional unit of the kidney?",
+        options: [
+            "Neuron",
+            "Nephron",
+            "Alveolus",
+            "Villus"
+        ],
+        correct: 1
+    },
+
+    {
+        category: "🧬 Biology",
+        question: "Which pigment gives plants their green colour?",
+        options: [
+            "Haemoglobin",
+            "Chlorophyll",
+            "Melanin",
+            "Keratin"
+        ],
+        correct: 1
+    },
+
+    {
+        category: "🧬 Biology",
+        question: "Which gas is released during photosynthesis?",
+        options: [
+            "Carbon dioxide",
+            "Nitrogen",
+            "Oxygen",
+            "Hydrogen"
+        ],
+        correct: 2
+    },
+
+    {
+        category: "🧬 Biology",
+        question: "Which part of the human brain maintains balance and posture?",
+        options: [
+            "Cerebrum",
+            "Cerebellum",
+            "Medulla",
+            "Hypothalamus"
+        ],
+        correct: 1
+    },
+
+    {
+        category: "🧬 Biology",
+        question: "Which molecule carries genetic information in most organisms?",
+        options: [
+            "DNA",
+            "Glucose",
+            "ATP",
+            "Starch"
+        ],
+        correct: 0
+    },
+
+
+    // =========================
+    // SCIENCE - 8 QUESTIONS
+    // =========================
+
+    {
+        category: "🔬 Science",
+        question: "What is the SI unit of force?",
+        options: [
+            "Joule",
+            "Watt",
+            "Newton",
+            "Pascal"
+        ],
+        correct: 2
+    },
+
+    {
+        category: "🔬 Science",
+        question: "What is the speed of light approximately?",
+        options: [
+            "3 × 10⁸ m/s",
+            "3 × 10⁶ m/s",
+            "3 × 10⁴ m/s",
+            "3 × 10² m/s"
+        ],
+        correct: 0
+    },
+
+    {
+        category: "🔬 Science",
+        question: "Which planet is known as the Red Planet?",
+        options: [
+            "Venus",
+            "Mars",
+            "Jupiter",
+            "Mercury"
+        ],
+        correct: 1
+    },
+
+    {
+        category: "🔬 Science",
+        question: "What is the chemical formula of water?",
+        options: [
+            "CO₂",
+            "O₂",
+            "H₂O",
+            "NaCl"
+        ],
+        correct: 2
+    },
+
+    {
+        category: "🔬 Science",
+        question: "Which metal is liquid at room temperature?",
+        options: [
+            "Iron",
+            "Copper",
+            "Mercury",
+            "Aluminium"
+        ],
+        correct: 2
+    },
+
+    {
+        category: "🔬 Science",
+        question: "Which instrument is used to measure temperature?",
+        options: [
+            "Barometer",
+            "Thermometer",
+            "Ammeter",
+            "Voltmeter"
+        ],
+        correct: 1
+    },
+
+    {
+        category: "🔬 Science",
+        question: "What is the hardest naturally occurring substance?",
+        options: [
+            "Gold",
+            "Iron",
+            "Diamond",
+            "Quartz"
+        ],
+        correct: 2
+    },
+
+    {
+        category: "🔬 Science",
+        question: "Which force keeps planets in orbit around the Sun?",
+        options: [
+            "Magnetic force",
+            "Frictional force",
+            "Gravitational force",
+            "Nuclear force"
+        ],
+        correct: 2
+    }
+
+];
+
+
+let currentQuestion = 0;
+let score = 0;
+let answered = false;
+
+
+function showQuestion() {
+
+    answered = false;
+
+    const q = questions[currentQuestion];
+
+    document.getElementById("category").innerText = q.category;
+
+    document.getElementById("question-number").innerText =
+        "Question " + (currentQuestion + 1) + " of " + questions.length;
+
+    document.getElementById("question").innerText = q.question;
+
+    const answersDiv = document.getElementById("answers");
+
+    answersDiv.innerHTML = "";
+
+    q.options.forEach((option, index) => {
+
+        const button = document.createElement("button");
+
+        button.innerText = option;
+
+        button.classList.add("answer-btn");
+
+        button.onclick = function() {
+            checkAnswer(index, button);
+        };
+
+        answersDiv.appendChild(button);
+
+    });
+
+    document.getElementById("next-btn").style.display = "none";
+}
+
+
+function checkAnswer(selected, button) {
+
+    if (answered) return;
+
+    answered = true;
+
+    const correctAnswer = questions[currentQuestion].correct;
+
+    const allButtons =
+        document.querySelectorAll(".answer-btn");
+
+    if (selected === correctAnswer) {
+
+        score++;
+
+        button.classList.add("correct");
+
+        button.innerText = "✅ Correct!";
+
+    } else {
+
+        button.classList.add("wrong");
+
+        button.innerText = "❌ Wrong!";
+
+        allButtons[correctAnswer].classList.add("correct");
+
+    }
+
+    document.getElementById("next-btn").style.display = "inline-block";
+}
+
+
+function nextQuestion() {
+
+    currentQuestion++;
+
+    if (currentQuestion < questions.length) {
+
+        showQuestion();
+
+    } else {
+
+        showResult();
+
+    }
+}
+
+
+function showResult() {
+
+    document.getElementById("quiz").style.display = "none";
+
+    document.getElementById("result").style.display = "block";
+
+    document.getElementById("score").innerText =
+        "Your Score: " + score + " / " + questions.length;
+
+}
+
+
+function restartQuiz() {
+
+    currentQuestion = 0;
+
+    score = 0;
+
+    document.getElementById("quiz").style.display = "block";
+
+    document.getElementById("result").style.display = "none";
+
+    showQuestion();
+}
+
+
+// Start quiz
+showQuestion();
+
+</script>
+
+</body>
+</html>
